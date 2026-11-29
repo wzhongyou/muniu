@@ -1,6 +1,6 @@
 # Changelog
 
-本文件记录木牛流马（Muniu）的版本变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/)，版本号遵循语义化版本。
+本文件记录木牛（Muniu）的版本变更。格式遵循 [Keep a Changelog](https://keepachangelog.com/zh-CN/)，版本号遵循语义化版本。
 
 ## [Unreleased]
 

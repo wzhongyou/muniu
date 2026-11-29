@@ -315,7 +315,7 @@ function appendBubble(role: 'user' | 'assistant', content: string): {
 function showEmptyState(): void {
   messagesEl.querySelectorAll('.message').forEach((n) => n.remove());
   emptyStateEl.hidden = false;
-  chatTitleEl.textContent = '木牛流马';
+  chatTitleEl.textContent = '木牛';
   headerActionsVisibility();
   setStreamStatus('');
   renderSessionList();
@@ -386,7 +386,7 @@ function finishStream(): void {
 function setStreamingUI(on: boolean): void {
   sendBtn.hidden = on;
   stopBtn.hidden = !on;
-  if (on) setStreamStatus('木牛流马 干活中…');
+  if (on) setStreamStatus('木牛 干活中…');
 }
 
 async function renameCurrent(): Promise<void> {

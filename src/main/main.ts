@@ -12,7 +12,7 @@ function createWindow(): void {
     height: 780,
     minWidth: 840,
     minHeight: 600,
-    title: '木牛流马 Muniu',
+    title: '木牛 Muniu',
     backgroundColor: '#f8f3ea',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),

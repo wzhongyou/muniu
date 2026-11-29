@@ -1,6 +1,6 @@
 # AGENTS.md
 
-木牛流马（Muniu）—— 一个「可被观察地工作」的个人 AI agent：Electron 桌面应用，全栈 TypeScript，`tsc` 编译（无 bundler），DeepSeek 大模型，数据本地存 `~/.muniu`。
+木牛（Muniu）—— 一个「可被观察地工作」的个人 AI agent：Electron 桌面应用，全栈 TypeScript，`tsc` 编译（无 bundler），DeepSeek 大模型，数据本地存 `~/.muniu`。
 
 ## 常用命令
 

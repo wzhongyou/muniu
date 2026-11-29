@@ -1,7 +1,7 @@
 {
   "name": "muniu",
   "version": "0.1.0",
-  "description": "木牛流马 Muniu — a personal AI agent you can watch at work",
+  "description": "木牛 Muniu — a personal AI agent you can watch at work",
   "main": "dist/main/main.js",
   "author": "Wang Zhongyou",
   "license": "MIT",
@@ -20,7 +20,7 @@
   },
   "build": {
     "appId": "com.wzhongyou.muniu",
-    "productName": "木牛流马",
+    "productName": "木牛",
     "directories": {
       "output": "release"
     },
