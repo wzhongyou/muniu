@@ -1,0 +1,61 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f8edd8"/>
+      <stop offset="1" stop-color="#e6c89a"/>
+    </linearGradient>
+    <linearGradient id="mane" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#d8a65f"/>
+      <stop offset="1" stop-color="#b17f3e"/>
+    </linearGradient>
+  </defs>
+
+  <!-- 圆角方形底（暖木奶油渐变） -->
+  <rect x="48" y="48" width="928" height="928" rx="216" fill="url(#bg)"/>
+
+  <!-- 流动的鬃毛（无描边，重叠成蓬松轮廓） -->
+  <g fill="url(#mane)">
+    <circle cx="512" cy="330" r="140"/>
+    <circle cx="366" cy="404" r="110"/>
+    <circle cx="658" cy="404" r="110"/>
+    <circle cx="286" cy="534" r="94"/>
+    <circle cx="738" cy="534" r="94"/>
+  </g>
+
+  <!-- 耳朵 -->
+  <g fill="#fffdf7" stroke="#5b4630" stroke-width="18" stroke-linejoin="round">
+    <ellipse cx="390" cy="296" rx="50" ry="84" transform="rotate(-14 390 296)"/>
+    <ellipse cx="634" cy="296" rx="50" ry="84" transform="rotate(14 634 296)"/>
+  </g>
+
+  <!-- 头 -->
+  <ellipse cx="512" cy="566" rx="208" ry="222" fill="#fffdf7" stroke="#5b4630" stroke-width="18"/>
+
+  <!-- 眼睛（大而亮） -->
+  <g fill="#3a2a1a">
+    <ellipse cx="424" cy="546" rx="46" ry="56"/>
+    <ellipse cx="600" cy="546" rx="46" ry="56"/>
+  </g>
+  <g fill="#ffffff">
+    <circle cx="440" cy="528" r="16"/>
+    <circle cx="616" cy="528" r="16"/>
+    <circle cx="410" cy="562" r="7"/>
+    <circle cx="586" cy="562" r="7"/>
+  </g>
+
+  <!-- 腮红 -->
+  <g fill="#f0b2a6" opacity="0.85">
+    <ellipse cx="366" cy="646" rx="44" ry="27"/>
+    <ellipse cx="658" cy="646" rx="44" ry="27"/>
+  </g>
+
+  <!-- 口鼻 -->
+  <ellipse cx="512" cy="700" rx="76" ry="55" fill="#f8e9d1" stroke="#5b4630" stroke-width="14"/>
+  <g fill="#8a5a3a">
+    <circle cx="493" cy="702" r="8"/>
+    <circle cx="531" cy="702" r="8"/>
+  </g>
+
+  <!-- 微笑 -->
+  <path d="M474 732 Q512 760 550 732" fill="none" stroke="#5b4630" stroke-width="14" stroke-linecap="round"/>
+</svg>

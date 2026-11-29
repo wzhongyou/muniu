@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:;" />
+  <title>木牛流马 Muniu</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="sidebar">
+      <div class="sidebar-header">
+        <div class="brand">
+          <img class="brand-mark" src="logo.svg" alt="木牛流马" draggable="false" />
+          <div>
+            <div class="brand-name">木牛流马</div>
+            <div class="brand-sub">MUNIU</div>
+          </div>
+        </div>
+      </div>
+      <div class="scope">
+        <div class="scope-row">
+          <select id="account-select" class="scope-select" title="账户"></select>
+          <button id="account-new" class="scope-add" title="新建账户">＋</button>
+        </div>
+        <div class="scope-row">
+          <select id="project-select" class="scope-select" title="项目"></select>
+          <button id="project-new" class="scope-add" title="新建项目">＋</button>
+        </div>
+      </div>
+      <button id="new-chat" class="btn-new">＋ 新建对话</button>
+      <div id="session-list" class="session-list"></div>
+      <div class="sidebar-footer">
+        <button id="settings-btn" class="btn-ghost">⚙ 设置</button>
+      </div>
+    </aside>
+
+    <main id="main">
+      <header id="chat-header">
+        <div id="chat-title">木牛流马</div>
+        <div class="header-actions">
+          <button id="rename-btn" class="btn-ghost" hidden>重命名</button>
+          <button id="delete-btn" class="btn-ghost danger" hidden>删除</button>
+        </div>
+      </header>
+
+      <div id="messages">
+        <div id="empty-state" class="empty-state">
+          <img class="empty-mark" src="logo.svg" alt="木牛流马" draggable="false" />
+          <h1>木牛流马</h1>
+          <p class="tagline">A professional AI worker you can watch at work.</p>
+          <p class="tagline-cn">会自己干活的机器，而且每一步都流淌在你眼前。</p>
+        </div>
+      </div>
+
+      <div id="composer">
+        <textarea id="input" rows="1"
+          placeholder="输入问题，木牛流马开始干活…（Enter 发送，Shift+Enter 换行）"></textarea>
+        <div class="composer-bar">
+          <div id="stream-status" class="hint"></div>
+          <div class="composer-actions">
+            <button id="stop-btn" class="btn-stop" hidden>停止</button>
+            <button id="send-btn" class="btn-send">发送</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div id="settings-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2>设置</h2>
+        <button class="modal-close" data-close>×</button>
+      </div>
+      <div class="modal-body">
+        <label class="field">
+          <span>提供商</span>
+          <select id="cfg-provider"></select>
+        </label>
+        <label class="field">
+          <span>DeepSeek API Key</span>
+          <input type="password" id="cfg-apikey" placeholder="sk-..." autocomplete="off" />
+          <span class="field-hint" id="cfg-apikey-hint"></span>
+        </label>
+        <label class="field">
+          <span>Base URL</span>
+          <input type="text" id="cfg-baseurl" placeholder="https://api.deepseek.com" />
+        </label>
+        <label class="field">
+          <span>模型</span>
+          <input type="text" id="cfg-model" list="model-options" placeholder="deepseek-v4-flash" autocomplete="off" />
+          <datalist id="model-options">
+            <option value="deepseek-v4-flash">通用对话（V4 Flash，1M 上下文）</option>
+            <option value="deepseek-v4-pro">高能力（V4 Pro，1M 上下文）</option>
+            <option value="deepseek-chat">已弃用别名（→ V4 Flash 非思考）</option>
+            <option value="deepseek-reasoner">已弃用别名（→ V4 Flash 思考）</option>
+          </datalist>
+          <span class="field-hint">可输入任意模型 ID，例如 deepseek-v4-pro</span>
+        </label>
+        <p class="storage-note">对话记录保存在 <code id="storage-path">~/.muniu</code></p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" data-close>取消</button>
+        <button class="btn-send" id="cfg-save">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="prompt-modal" class="modal" hidden>
+    <div class="modal-backdrop" data-close></div>
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="prompt-title">输入</h2>
+        <button class="modal-close" data-close>×</button>
+      </div>
+      <div class="modal-body">
+        <input type="text" id="prompt-input" placeholder="" />
+      </div>
+      <div class="modal-footer">
+        <button class="btn-ghost" data-close>取消</button>
+        <button class="btn-send" id="prompt-ok">确定</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>
