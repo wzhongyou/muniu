@@ -18,6 +18,8 @@ interface AppState {
   streaming: boolean;
   streamRaw: string;
   streamEl: HTMLElement | null;
+  runId: string | null;
+  unsubscribe: (() => void) | null;
 }
 
 const state: AppState = {
@@ -32,6 +34,8 @@ const state: AppState = {
   streaming: false,
   streamRaw: '',
   streamEl: null,
+  runId: null,
+  unsubscribe: null,
 };
 
 const accountSelect = $('#account-select') as HTMLSelectElement;
@@ -57,7 +61,6 @@ init();
 
 async function init(): Promise<void> {
   bindEvents();
-  bindStreamEvents();
   state.config = await api.getConfig();
   state.providers = await api.listProviders();
   renderStoragePath();
@@ -104,46 +107,6 @@ function bindEvents(): void {
 
   closeButtons.forEach((el) => el.addEventListener('click', closeSettings));
   $('#cfg-save').addEventListener('click', saveSettings);
-}
-
-function bindStreamEvents(): void {
-  api.onChunk(({ sessionId, delta }) => {
-    if (sessionId !== state.sessionId || !state.streamEl) return;
-    state.streamRaw += delta;
-    state.streamEl.innerHTML = renderMarkdown(state.streamRaw) + '<span class="caret"></span>';
-    scrollToBottom();
-  });
-
-  api.onDone(({ sessionId, content, title }) => {
-    if (sessionId !== state.sessionId) return;
-    const el = state.streamEl;
-    finishStream();
-    if (el) el.innerHTML = renderMarkdown(content);
-    if (title) chatTitleEl.textContent = title;
-    setStreamStatus('');
-    reloadSessions();
-    scrollToBottom();
-  });
-
-  api.onError(({ sessionId, message }) => {
-    if (sessionId !== state.sessionId) return;
-    const el = state.streamEl;
-    finishStream();
-    if (el) el.innerHTML = renderMarkdown('⚠️ ' + (message || '请求出错'));
-    setStreamStatus('出错：' + message);
-    reloadSessions();
-    scrollToBottom();
-  });
-
-  api.onAborted(({ sessionId, content }) => {
-    if (sessionId !== state.sessionId) return;
-    const el = state.streamEl;
-    finishStream();
-    if (el && content) el.innerHTML = renderMarkdown(content);
-    setStreamStatus('已停止');
-    reloadSessions();
-    scrollToBottom();
-  });
 }
 
 /* ---------- 账户 / 项目 / 会话 ---------- */
@@ -359,7 +322,43 @@ async function sendMessage(): Promise<void> {
   scrollToBottom();
 
   try {
-    await api.send(state.sessionId, text);
+    const res = (await api.send(state.sessionId, text)) as { runId: string };
+    state.runId = res.runId;
+    state.unsubscribe = api.subscribeToRun(res.runId, {
+      onTextContent: (delta) => {
+        if (!state.streamEl) return;
+        state.streamRaw += delta;
+        state.streamEl.innerHTML = renderMarkdown(state.streamRaw) + '<span class="caret"></span>';
+        scrollToBottom();
+      },
+      onToolCall: (event) => {
+        if (!state.streamEl) return;
+        if (event.type === 'TOOL_CALL_START') {
+          state.streamRaw += `\n\n> 🔧 \`${event.toolName ?? 'tool'}\`\n`;
+        } else if (event.type === 'TOOL_CALL_RESULT') {
+          state.streamRaw += `\n\`\`\`\n${event.result ?? ''}\n\`\`\`\n`;
+        }
+        state.streamEl.innerHTML = renderMarkdown(state.streamRaw) + '<span class="caret"></span>';
+        scrollToBottom();
+      },
+      onFinished: () => {
+        const el = state.streamEl;
+        const raw = state.streamRaw;
+        finishStream();
+        if (el) el.innerHTML = renderMarkdown(raw);
+        setStreamStatus('');
+        reloadSessions();
+        scrollToBottom();
+      },
+      onError: (message) => {
+        const el = state.streamEl;
+        finishStream();
+        if (el) el.innerHTML = renderMarkdown('⚠️ ' + message);
+        setStreamStatus('出错：' + message);
+        reloadSessions();
+        scrollToBottom();
+      },
+    });
   } catch (err) {
     if (state.streaming) {
       const e = state.streamEl;
@@ -372,14 +371,19 @@ async function sendMessage(): Promise<void> {
 }
 
 function stopStreaming(): void {
-  if (!state.streaming || !state.sessionId) return;
-  api.abort(state.sessionId);
+  if (!state.streaming || !state.runId) return;
+  api.abort(state.runId);
 }
 
 function finishStream(): void {
   state.streaming = false;
   state.streamRaw = '';
   state.streamEl = null;
+  state.runId = null;
+  if (state.unsubscribe) {
+    state.unsubscribe();
+    state.unsubscribe = null;
+  }
   setStreamingUI(false);
 }
 

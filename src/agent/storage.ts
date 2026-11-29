@@ -15,7 +15,8 @@ import type {
 } from './types';
 
 // 用户数据根目录：一切可变数据都放这里，跨版本保留、可整体备份。
-const MUNIU_DIR = path.join(os.homedir(), '.muniu');
+// 测试可注入：设 MUNIU_HOME 指向临时目录，避免污染真实 ~/.muniu
+const MUNIU_DIR = process.env.MUNIU_HOME || path.join(os.homedir(), '.muniu');
 const CONFIG_PATH = path.join(MUNIU_DIR, 'config.json');
 
 // 数据分区。程序代码/二进制属于「安装目录」，不在这里。

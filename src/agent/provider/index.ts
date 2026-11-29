@@ -2,6 +2,8 @@ import { DeepSeekProvider } from './deepseek';
 import type { ModelProvider, ProviderCredentials } from './types';
 import type { ProviderInfo } from '../types';
 
+export * from './types';
+
 interface ProviderEntry {
   info: ProviderInfo;
   factory: (credentials: ProviderCredentials) => ModelProvider;

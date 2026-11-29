@@ -1,6 +1,6 @@
 # 功能：本地数据目录 `~/.muniu`
 
-> 当前版本：v0.4.0（2026-11-29）
+> 当前版本：v0.5.0（2026-11-30）
 
 ## 设计原则：安装目录 vs 数据目录
 
@@ -108,6 +108,14 @@ workspace/
 | `hooks/` | 生命周期钩子（工具调用前后等） |
 | `logs/` / `cache/` | 运行日志 / 可清缓存 |
 
+## 存储选型（file-first + SQLite 索引层）
+
+调研后确定：**混合架构，非二选一**。
+
+- **源真值 = 文件**：会话消息用 JSONL（一条消息一行，append-only），人可读、可版本化、崩溃可重建；记忆用 markdown 源文件。
+- **查询/索引 = SQLite**（better-sqlite3 + WAL）：`messages`（per-message 行）、`memories`（FTS5 + trigram 中文检索）、`runs` / `costs`（指标聚合）；**必须能从源文件重建**，不违反「数据归我 + 透明」。
+- 当前 v0.1.0 仍是整文件 JSON（过渡态），下一步迁到 JSONL；做记忆 / 检索 / 成本时再加 SQLite 索引层。
+
 ## 版本记录
 
 | 版本 | 日期 | 变更 |
@@ -117,3 +125,4 @@ workspace/
 | v0.2.0 | 2026-11-29 | 配置增加 `activeProvider` 字段，为多模型提供商预留。 |
 | v0.3.0 | 2026-11-29 | 重构为「账户 → 项目 → 会话」三级结构；划分安装目录与数据目录；新增 memory/skills/workspace/logs/cache 分区。 |
 | v0.4.0 | 2026-11-29 | workspace 细化为可可视化结构（task.json/plan.md/files/checkpoints/run.log）；记忆分层；新增 tools/mcp/hooks 预留分区。 |
+| v0.5.0 | 2026-11-30 | 确定存储选型：file-first（JSONL 源真值）+ SQLite 索引层（FTS5 检索 / 指标），可重建。 |

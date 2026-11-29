@@ -1,12 +1,15 @@
 export interface ChatMessage {
-  role: string;
-  content: string;
+  role: 'system' | 'user' | 'assistant' | 'tool';
+  content: string | null;
+  tool_call_id?: string;
+  tool_calls?: ToolCall[];
 }
 
 export interface StreamRequest {
   messages: ChatMessage[];
   model: string;
   temperature?: number;
+  tools?: ToolDefinition[];
 }
 
 export interface ProviderCredentials {
@@ -14,10 +17,29 @@ export interface ProviderCredentials {
   baseUrl: string;
 }
 
-// 所有模型提供商都要实现的统一接口。
-// 接入新提供商 = 实现此接口 + 在 index.ts 注册表登记。
+export interface ToolFunction {
+  name: string;
+  description: string;
+  parameters: Record<string, unknown>;
+}
+
+export interface ToolDefinition {
+  type: 'function';
+  function: ToolFunction;
+}
+
+export interface ToolCall {
+  id: string;
+  type: 'function';
+  function: { name: string; arguments: string };
+}
+
+export type ProviderChunk =
+  | { type: 'text'; delta: string }
+  | { type: 'tool-calls'; calls: ToolCall[] };
+
 export interface ModelProvider {
   readonly id: string;
   readonly label: string;
-  streamChat(request: StreamRequest, signal: AbortSignal): AsyncGenerator<string>;
+  streamChat(request: StreamRequest, signal: AbortSignal): AsyncGenerator<ProviderChunk>;
 }

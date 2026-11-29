@@ -6,14 +6,27 @@
 
 ### 计划（下次继续）
 
-- 工具调用（function calling）+ 权限模型
+- 高危命令授权弹窗 UI（requestApproval 已接线，前端弹窗未做）
+- 可观测面板（轨迹 / 性能 / 成本 / 效果 可视化）
+- 记忆系统（CRUD + FTS5 检索 + 注入）
 - 三种工作模式：agent / plan / ask
 - 检查点 / 回滚
-- 记忆分层（user / project / facts）
-- skills、MCP、hooks、plugins
+- 任务 / workspace 可视化
+- 会话存储迁 JSONL + SQLite 索引层
 - 自动升级（electron-updater，需先签名 + 公证）
-- HTTP 前后端分离（后端独立二进制）
-- 账户 / 项目 的重命名、删除 UI（存储层已支持，UI 未暴露）
+- Windows 打包 + sandbox 平台硬化
+- 账户 / 项目 的重命名、删除 UI
+
+## [0.2.0] - 2026-11-30
+
+### 新增
+
+- 执行能力：skills（双来源加载）、tools/exec、sandbox（跨平台）、permission（高危授权）
+- DeepSeek 函数调用 + agent 多轮循环
+- AG-UI 对话协议（RUN_* / TEXT_MESSAGE_* / TOOL_CALL_*）
+- HTTP 前后端分离：prompt_async + SSE（run 注册表 + 完整 CRUD + 中止），渲染层切 HTTP
+- 木牛人设（system prompt）
+- 30 个单元测试（Vitest）
 
 ## [0.1.0] - 2026-11-29
 

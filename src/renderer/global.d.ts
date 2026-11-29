@@ -61,25 +61,19 @@ interface WorkspaceInfo {
   projectId: string;
 }
 
-interface ChunkPayload {
-  sessionId: string;
-  delta: string;
+interface ToolCallEvent {
+  type: 'TOOL_CALL_START' | 'TOOL_CALL_ARGS' | 'TOOL_CALL_RESULT' | 'TOOL_CALL_END';
+  toolCallId: string;
+  toolName?: string;
+  args?: string;
+  result?: string;
 }
 
-interface DonePayload {
-  sessionId: string;
-  content: string;
-  title: string;
-}
-
-interface ErrorPayload {
-  sessionId: string;
-  message: string;
-}
-
-interface AbortedPayload {
-  sessionId: string;
-  content: string;
+interface RunHandlers {
+  onTextContent?: (delta: string) => void;
+  onToolCall?: (event: ToolCallEvent) => void;
+  onFinished?: () => void;
+  onError?: (message: string) => void;
 }
 
 interface MuniuApi {
@@ -107,13 +101,10 @@ interface MuniuApi {
     model?: string;
   }): Promise<MuniuConfig>;
   listProviders(): Promise<ProviderInfo[]>;
-  send(sessionId: string, content: string): Promise<unknown>;
-  abort(sessionId: string): Promise<boolean>;
+  send(sessionId: string, content: string): Promise<{ runId: string }>;
+  abort(runId: string): Promise<unknown>;
   openExternal(url: string): Promise<boolean>;
-  onChunk(cb: (d: ChunkPayload) => void): void;
-  onDone(cb: (d: DonePayload) => void): void;
-  onError(cb: (d: ErrorPayload) => void): void;
-  onAborted(cb: (d: AbortedPayload) => void): void;
+  subscribeToRun(runId: string, handlers: RunHandlers): () => void;
 }
 
 interface Window {
